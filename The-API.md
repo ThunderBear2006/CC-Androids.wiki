@@ -1,7 +1,7 @@
 # Android API functions
 Note: 
 - Arguments encased in square brackets "[]" are optional.
-- Functions that fail in most cases return a table with a true boolean and an error message as text
+- Functions that fail in most cases return a table with a true boolean indicating that they failed and an error message as text
 
 ***
 
