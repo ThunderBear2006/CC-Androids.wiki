@@ -4,6 +4,7 @@ Note:
 - Functions that fail in most cases return a table with a true boolean and an error message as text
 
 
+
 ### getState()
 Returns one of the following depending on what the android is doing:
 - idle: If the android is doing nothing
@@ -13,6 +14,7 @@ Returns one of the following depending on what the android is doing:
 - usingEntity: If the android is attempting to use an entity
 - movingToBlock: If the android is moving to a position
 - movintToEntity: If the android is moving to an entity
+
 
 
 ### getSelf()
@@ -25,6 +27,7 @@ Returns a table containing the following:
 - health: The android's current health
 
 
+
 ### attack(Text entityUUID)
 Moves to and attacks the entity until it is dead.
 
@@ -32,6 +35,7 @@ Errors if
 - The entity is dead or does not exist.
 
 Requires fuel.
+
 
 
 ### goto(Text entityUUID)
@@ -43,6 +47,7 @@ Errors if
 Requires fuel.
 
 
+
 ### moveTo(Num x, Num y, Num z)
 Moves to the x y z coordinates.
 
@@ -50,6 +55,7 @@ Errors if
 - The position is outside the world build limit.
 
 Requires fuel.
+
 
 
 ### breakBlock(Num x, Num y, Num z)
@@ -64,6 +70,7 @@ Errors if
 Requires fuel.
 
 
+
 ### useBlock(Num x, Num y, Num z)
 Requires fuel.
 
@@ -76,6 +83,7 @@ Errors
 Requires fuel.
 
 
+
 ### useEntity(Text entityUUID)
 Moves to and uses (right clicks on) the entity with the item in the android's main hand
 
@@ -83,6 +91,7 @@ Errors if
 - The entity is dead or does not exist
 
 Requires fuel.
+
 
 
 ### pickup(Text itemEntityUUID)
@@ -94,11 +103,13 @@ Errors if
 - The android already has an item in its main hand
 
 
+
 ### dropHeldItem()
 Drops the item in the android's main hand
 
 Errors if
 - The android's main hand is empty
+
 
 
 ### stashHeldItem(Num index)
@@ -110,6 +121,7 @@ Errors if
 - There is already an item stashed at the current index
 
 
+
 ### equipFromStash(Num index)
 Removes the item from the android's stash and equips it in the android's main hand.
 
@@ -118,11 +130,13 @@ Errors if
 - The index is outside 0 and 9
 
 
+
 ### getItemInStash(Num index)
 Returns the name of the item in the stash at index and false if the item is not air
 
 Errors if
 - The index is outside 0 and 9
+
 
 
 ### refuel([Num amount])
@@ -136,8 +150,10 @@ Errors if
 - The held stack cannot be used for fuel
 
 
+
 ### getFuelLevel()
 Returns the android's stored fuel as an integer
+
 
 
 ### getClosestPlayer()
@@ -152,6 +168,7 @@ Returns a table with the following values:
 - posY: The player's Y coordinate in the world
 - posZ: The player's Z coordinate in the world
 - health: The player's current health
+
 
 
 ### getNearbyMobs([Text type])
@@ -172,6 +189,7 @@ The parameter "type" only has to fit within a slice of an entity's "Type", so th
 - "aft:zom"
 
 
+
 ### getClosestMob([[Text type])
 Returns a table of the closest mob found within a square radius of 10 with the following values:
 - uuid: The mob's universally unique identifier
@@ -185,6 +203,7 @@ Returns an empty table if no mob is found.
 Also read getNearbyMobs() for more info on "type"
 
 
+
 ### getGroundItems([Text type], [Num max])
 Returns a list of all items within a square radius of 5 with the following values:
 - uuid: The item's universally unique identifier
@@ -194,12 +213,14 @@ Returns a list of all items within a square radius of 5 with the following value
 - posZ: The item's Z coordinate in the world
 
 
+
 ### getBlocksOfType(Text type)
 Returns a list of tables with x y z coordinates for blocks that match the type, can be seen by the android and are within 10 blocks distance.
 
 An android can "see" a block if
 - The block has an exposed side (An adjacent non solid block)
 - The android can draw a line from its eye position to any adjacent block that is non solid
+
 
 
 ### sendChatMessage(Text message)
