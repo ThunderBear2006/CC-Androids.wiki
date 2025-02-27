@@ -40,14 +40,14 @@ Errors if
 - The entity is dead or does not exist.
 
 
-### moveTo(num x, num y, num z) -> Error | Requires fuel
+### moveTo(Num x, Num y, Num z) -> Error | Requires fuel
 Moves to the x y z coordinates.
 
 Errors if 
 - The position is outside the world build limit.
 
 
-### breakBlock(num x, num y, num z) -> Error | Requires fuel
+### breakBlock(Num x, Num y, Num z) -> Error | Requires fuel
 Moves to and breaks the block at x y z coordinates.
 
 Does nothing if the block at x y z is air or unbreakable
@@ -57,7 +57,7 @@ Errors if
 - The distance to the position exceeds 100 blocks.
 
 
-### useBlock(num x, num y, num z) -> Error | Requires fuel
+### useBlock(Num x, Num y, Num z) -> Error | Requires fuel
 Moves to and uses (right clicks on) the block with the item in the android's main hand
 
 Errors 
@@ -88,7 +88,7 @@ Errors if
 - The android's main hand is empty
 
 
-### stashHeldItem(num index) -> Error
+### stashHeldItem(Num index) -> Error
 Stashes the item in the android's main hand at the index.
 
 Errors if
@@ -97,7 +97,7 @@ Errors if
 - There is already an item stashed at the current index
 
 
-### equipFromStash(num index) -> Error
+### equipFromStash(Num index) -> Error
 Removes the item from the android's stash and equips it in the android's main hand.
 
 Errors if
@@ -105,14 +105,14 @@ Errors if
 - The index is outside 0 and 9
 
 
-### getItemInStash(num index) -> Table or Text
+### getItemInStash(Num index) -> Table or Text
 Returns the name of the item in the stash at index and false if the item is not air
 
 Errors if
 - The index is outside 0 and 9
 
 
-### refuel([num amount]) -> Table or Error
+### refuel([Num amount]) -> Table or Error
 Uses the item held in the android's main hand for fuel. (if it is redstone or redstone based like redstone blocks)
 If amount is not nil then only uses the amount specified
 
@@ -141,7 +141,7 @@ Returns a table with the following values:
 - health: The player's current health
 
 
-### getNearbyMobs([text type]) -> List
+### getNearbyMobs([Text type]) -> List
 Returns a list of every mob found within a square radius of 10 with the following values:
 - uuid: The mob's universally unique identifier
 - name: The mob's name
@@ -159,7 +159,7 @@ The parameter "type" only has to fit within a slice of an entity's "Type", so th
 - "aft:zom"
 
 
-### getClosestMob([[text type]) -> Table
+### getClosestMob([[Text type]) -> Table
 Returns a table of the closest mob found within a square radius of 10 with the following values:
 - uuid: The mob's universally unique identifier
 - name: The mob's name
@@ -172,10 +172,22 @@ Returns an empty table if no mob is found.
 Also read getNearbyMobs() for more info on "type"
 
 
-### getGroundItems([text type], [num max]) -> List
+### getGroundItems([Text type], [Num max]) -> List
 Returns a list of all items within a square radius of 5 with the following values:
 - uuid: The item's universally unique identifier
 - name: The item's name
 - posX: The item's X coordinate in the world
 - posY: The item's Y coordinate in the world
 - posZ: The item's Z coordinate in the world
+
+
+### getBlocksOfType(Text type) -> List
+Returns a list of tables with x y z coordinates for blocks that match the type, can be seen by the android and are within 10 blocks distance.
+
+An android can "see" a block if
+- The block has an exposed side (An adjacent non solid block)
+- The android can draw a line from its eye position to any adjacent block that is non solid
+
+
+### sendChatMessage(Text message)
+Sends a chat message to all players within a 50 block radius prefixed with the android's name
