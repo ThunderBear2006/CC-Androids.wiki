@@ -5,7 +5,7 @@ Note:
 - Functions marked as "Requires fuel" will fail if the android has no fuel.
 
 
-### getState() -> Text
+### getState()
 Returns one of the following depending on what the android is doing:
 - idle: If the android is doing nothing
 - attacking: If the android is attempting to kill a mob
@@ -16,7 +16,7 @@ Returns one of the following depending on what the android is doing:
 - movintToEntity: If the android is moving to an entity
 
 
-### getSelf() -> Table
+### getSelf()
 Returns a table containing the following:
 - uuid: The android's universally unique identifier
 - name: The android's entity name or a custom name if the android has one
@@ -26,28 +26,34 @@ Returns a table containing the following:
 - health: The android's current health
 
 
-### attack(Text entityUUID) -> Error | Requires fuel
+### attack(Text entityUUID)
 Moves to and attacks the entity until it is dead.
 
 Errors if
 - The entity is dead or does not exist.
 
+Requires fuel.
 
-### goto(Text entityUUID) -> Error | Requires fuel
+
+### goto(Text entityUUID)
 Moves to the entity until it is within 2 blocks distance.
 
 Errors if 
 - The entity is dead or does not exist.
 
+Requires fuel.
 
-### moveTo(Num x, Num y, Num z) -> Error | Requires fuel
+
+### moveTo(Num x, Num y, Num z)
 Moves to the x y z coordinates.
 
 Errors if 
 - The position is outside the world build limit.
 
+Requires fuel.
 
-### breakBlock(Num x, Num y, Num z) -> Error | Requires fuel
+
+### breakBlock(Num x, Num y, Num z)
 Moves to and breaks the block at x y z coordinates.
 
 Does nothing if the block at x y z is air or unbreakable
@@ -56,23 +62,31 @@ Errors if
 - The position is outside the world build limit.
 - The distance to the position exceeds 100 blocks.
 
+Requires fuel.
 
-### useBlock(Num x, Num y, Num z) -> Error | Requires fuel
+
+### useBlock(Num x, Num y, Num z)
+Requires fuel.
+
 Moves to and uses (right clicks on) the block with the item in the android's main hand
 
 Errors 
 - The position is outside the world build limit.
 - The distance to the position exceeds 100 blocks.
 
+Requires fuel.
 
-### useEntity(Text entityUUID) -> Error | Requires fuel
+
+### useEntity(Text entityUUID)
 Moves to and uses (right clicks on) the entity with the item in the android's main hand
 
 Errors if 
 - The entity is dead or does not exist
 
+Requires fuel.
 
-### pickup(Text itemEntityUUID) -> Error
+
+### pickup(Text itemEntityUUID)
 Equips item from the ground into the android's main hand
 
 Errors if 
@@ -81,14 +95,14 @@ Errors if
 - The android already has an item in its main hand
 
 
-### dropHeldItem() -> Error
+### dropHeldItem()
 Drops the item in the android's main hand
 
 Errors if
 - The android's main hand is empty
 
 
-### stashHeldItem(Num index) -> Error
+### stashHeldItem(Num index)
 Stashes the item in the android's main hand at the index.
 
 Errors if
@@ -97,7 +111,7 @@ Errors if
 - There is already an item stashed at the current index
 
 
-### equipFromStash(Num index) -> Error
+### equipFromStash(Num index)
 Removes the item from the android's stash and equips it in the android's main hand.
 
 Errors if
@@ -105,14 +119,14 @@ Errors if
 - The index is outside 0 and 9
 
 
-### getItemInStash(Num index) -> Table or Text
+### getItemInStash(Num index)
 Returns the name of the item in the stash at index and false if the item is not air
 
 Errors if
 - The index is outside 0 and 9
 
 
-### refuel([Num amount]) -> Table or Error
+### refuel([Num amount])
 Uses the item held in the android's main hand for fuel. (if it is redstone or redstone based like redstone blocks)
 If amount is not nil then only uses the amount specified
 
@@ -123,11 +137,11 @@ Errors if
 - The held stack cannot be used for fuel
 
 
-### getFuelLevel() -> num
+### getFuelLevel()
 Returns the android's stored fuel as an integer
 
 
-### getClosestPlayer() -> Table
+### getClosestPlayer()
 Attempts to find a player within 100 blocks
 
 Returns an empty table if no player is found.
@@ -141,7 +155,7 @@ Returns a table with the following values:
 - health: The player's current health
 
 
-### getNearbyMobs([Text type]) -> List
+### getNearbyMobs([Text type])
 Returns a list of every mob found within a square radius of 10 with the following values:
 - uuid: The mob's universally unique identifier
 - name: The mob's name
@@ -159,7 +173,7 @@ The parameter "type" only has to fit within a slice of an entity's "Type", so th
 - "aft:zom"
 
 
-### getClosestMob([[Text type]) -> Table
+### getClosestMob([[Text type])
 Returns a table of the closest mob found within a square radius of 10 with the following values:
 - uuid: The mob's universally unique identifier
 - name: The mob's name
@@ -172,7 +186,7 @@ Returns an empty table if no mob is found.
 Also read getNearbyMobs() for more info on "type"
 
 
-### getGroundItems([Text type], [Num max]) -> List
+### getGroundItems([Text type], [Num max])
 Returns a list of all items within a square radius of 5 with the following values:
 - uuid: The item's universally unique identifier
 - name: The item's name
@@ -181,7 +195,7 @@ Returns a list of all items within a square radius of 5 with the following value
 - posZ: The item's Z coordinate in the world
 
 
-### getBlocksOfType(Text type) -> List
+### getBlocksOfType(Text type)
 Returns a list of tables with x y z coordinates for blocks that match the type, can be seen by the android and are within 10 blocks distance.
 
 An android can "see" a block if
