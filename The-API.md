@@ -1,8 +1,7 @@
 # Android API functions
 Note: 
 - Arguments encased in square brackets "[]" are optional.
-- Functions returning an "Error" return a table with a true boolean and an error message as text
-- Functions marked as "Requires fuel" will fail if the android has no fuel.
+- Functions that fail in most cases return a table with a true boolean and an error message as text
 
 
 ### getState()
