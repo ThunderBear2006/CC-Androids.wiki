@@ -1,5 +1,4 @@
-### Welcome to the CC:Androids official wiki.
-Here you will be able to find all the info
-about the mod and the android API.
+### Welcome to the CC:Androids official wiki
+This wiki is pretty new and will get updated as I have time.
 
-(WIP)
+[https://github.com/ThunderBear2006/CC-Androids/wiki/The-API](The API)
