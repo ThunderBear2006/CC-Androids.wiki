@@ -3,7 +3,7 @@ Note:
 - Arguments encased in square brackets "[]" are optional.
 - Functions that fail in most cases return a table with a true boolean and an error message as text
 
-
+***
 
 ### getState()
 Returns one of the following depending on what the android is doing:
@@ -15,7 +15,7 @@ Returns one of the following depending on what the android is doing:
 - movingToBlock: If the android is moving to a position
 - movintToEntity: If the android is moving to an entity
 
-
+***
 
 ### getSelf()
 Returns a table containing the following:
@@ -26,7 +26,7 @@ Returns a table containing the following:
 - posZ: The android's Z coordinate in the world
 - health: The android's current health
 
-
+***
 
 ### attack(Text entityUUID)
 Moves to and attacks the entity until it is dead.
@@ -36,7 +36,7 @@ Errors if
 
 Requires fuel.
 
-
+***
 
 ### goto(Text entityUUID)
 Moves to the entity until it is within 2 blocks distance.
@@ -46,7 +46,7 @@ Errors if
 
 Requires fuel.
 
-
+***
 
 ### moveTo(Num x, Num y, Num z)
 Moves to the x y z coordinates.
@@ -56,7 +56,7 @@ Errors if
 
 Requires fuel.
 
-
+***
 
 ### breakBlock(Num x, Num y, Num z)
 Moves to and breaks the block at x y z coordinates.
@@ -69,7 +69,7 @@ Errors if
 
 Requires fuel.
 
-
+***
 
 ### useBlock(Num x, Num y, Num z)
 Requires fuel.
@@ -82,7 +82,7 @@ Errors
 
 Requires fuel.
 
-
+***
 
 ### useEntity(Text entityUUID)
 Moves to and uses (right clicks on) the entity with the item in the android's main hand
@@ -92,7 +92,7 @@ Errors if
 
 Requires fuel.
 
-
+***
 
 ### pickup(Text itemEntityUUID)
 Equips item from the ground into the android's main hand
@@ -102,7 +102,7 @@ Errors if
 - The item is not within 2 blocks
 - The android already has an item in its main hand
 
-
+***
 
 ### dropHeldItem()
 Drops the item in the android's main hand
@@ -110,7 +110,7 @@ Drops the item in the android's main hand
 Errors if
 - The android's main hand is empty
 
-
+***
 
 ### stashHeldItem(Num index)
 Stashes the item in the android's main hand at the index.
@@ -120,7 +120,7 @@ Errors if
 - The index is outside 0 and 9
 - There is already an item stashed at the current index
 
-
+***
 
 ### equipFromStash(Num index)
 Removes the item from the android's stash and equips it in the android's main hand.
@@ -129,7 +129,7 @@ Errors if
 - The android's main hand is occupied
 - The index is outside 0 and 9
 
-
+***
 
 ### getItemInStash(Num index)
 Returns the name of the item in the stash at index and false if the item is not air
@@ -137,7 +137,7 @@ Returns the name of the item in the stash at index and false if the item is not 
 Errors if
 - The index is outside 0 and 9
 
-
+***
 
 ### refuel([Num amount])
 Uses the item held in the android's main hand for fuel. (if it is redstone or redstone based like redstone blocks)
@@ -149,12 +149,12 @@ Errors if
 - The android's main hand is empty
 - The held stack cannot be used for fuel
 
-
+***
 
 ### getFuelLevel()
 Returns the android's stored fuel as an integer
 
-
+***
 
 ### getClosestPlayer()
 Attempts to find a player within 100 blocks
@@ -169,7 +169,7 @@ Returns a table with the following values:
 - posZ: The player's Z coordinate in the world
 - health: The player's current health
 
-
+***
 
 ### getNearbyMobs([Text type])
 Returns a list of every mob found within a square radius of 10 with the following values:
@@ -188,7 +188,7 @@ The parameter "type" only has to fit within a slice of an entity's "Type", so th
 - "zombie"
 - "aft:zom"
 
-
+***
 
 ### getClosestMob([[Text type])
 Returns a table of the closest mob found within a square radius of 10 with the following values:
@@ -202,7 +202,7 @@ Returns a table of the closest mob found within a square radius of 10 with the f
 Returns an empty table if no mob is found.
 Also read getNearbyMobs() for more info on "type"
 
-
+***
 
 ### getGroundItems([Text type], [Num max])
 Returns a list of all items within a square radius of 5 with the following values:
@@ -212,7 +212,7 @@ Returns a list of all items within a square radius of 5 with the following value
 - posY: The item's Y coordinate in the world
 - posZ: The item's Z coordinate in the world
 
-
+***
 
 ### getBlocksOfType(Text type)
 Returns a list of tables with x y z coordinates for blocks that match the type, can be seen by the android and are within 10 blocks distance.
@@ -221,7 +221,7 @@ An android can "see" a block if
 - The block has an exposed side (An adjacent non solid block)
 - The android can draw a line from its eye position to any adjacent block that is non solid
 
-
+***
 
 ### sendChatMessage(Text message)
 Sends a chat message to all players within a 50 block radius prefixed with the android's name
