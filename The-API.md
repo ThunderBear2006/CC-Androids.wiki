@@ -1,4 +1,7 @@
-# Android API functions
+# Android API
+This is just the documentation on the API used in scripting Androids. This page does not include how to program in Lua or how ComputerCraft works, for information on ComputerCraft take a look at [their wiki](https://tweaked.cc/)
+
+## Android API functions
 Note: 
 - Arguments encased in square brackets "[]" are optional.
 - Functions that fail in most cases return a table with a true boolean indicating that they failed and an error message
