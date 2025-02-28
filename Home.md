@@ -1,6 +1,9 @@
 ### Welcome to the CC:Androids official wiki
 This wiki is pretty new and will get updated as I have time.
 
+### [Androids](https://github.com/ThunderBear2006/CC-Androids/wiki/Androids)
+The different types of Androids the mod adds.
+***
 ### [Items](https://github.com/ThunderBear2006/CC-Androids/wiki/Items)
 For all the items currently added by the mod.
 ***
