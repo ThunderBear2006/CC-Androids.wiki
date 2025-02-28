@@ -1,5 +1,3 @@
-# Android Construction
-
 To construct an android, you will need to apply the appropriate items in the right order.  
 This is as simple as holding the required item and right clicking on the frame until you
 have used enough of that item.
