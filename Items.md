@@ -1,4 +1,3 @@
-# Items
 **The following is a list of the items the mod currently has to offer, how to obtain them and their uses.**
 
 ### Wrench
