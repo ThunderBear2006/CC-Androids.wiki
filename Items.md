@@ -50,7 +50,7 @@ The Redstone Reactor is used in constructing Androids and has no other use curre
 ### Android Frame
 ![image](https://github.com/user-attachments/assets/8c6a575a-97b7-4329-8a88-e57a71b77d63)
 
-The Android Frame is the base of which you will build off of to construct your Android.
+The Android Frame is the base of which you will build off of to construct your Android.  
 It can be placed like an armor stand and removed using a Wrench
 
 ![image](https://github.com/user-attachments/assets/bcf54595-85de-4879-8a98-d39492ecd003)
