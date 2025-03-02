@@ -3,11 +3,12 @@ This is just the documentation on the API used in scripting Androids. This page 
 ## Android API functions
 Note: 
 - Arguments encased in square brackets "[]" are optional.
-- Functions that fail in most cases return a table with a true boolean indicating that they failed and an error message
+- Functions that take x y z arguments can be supplied a table with these values as well for convenience. 
+- Functions that fail in most cases return a table with a true boolean indicating that they failed and an error message.
 
 ***
 
-### getState()
+### currentTask()
 Returns one of the following depending on what the android is doing:
 - idle: If the android is doing nothing
 - attacking: If the android is attempting to kill a mob
@@ -96,17 +97,17 @@ Requires fuel.
 
 ***
 
-### pickup(Text itemEntityUUID)
-Equips item from the ground into the android's main hand
+### pickup([Text type])
+Looks for the closest item on the ground and
+equips it into the android's main hand
 
 Errors if 
-- The item does not exist
-- The item is not within 2 blocks
+- No item could be found
 - The android already has an item in its main hand
 
 ***
 
-### dropHeldItem()
+### dropItem()
 Drops the item in the android's main hand
 
 Errors if
@@ -114,26 +115,38 @@ Errors if
 
 ***
 
-### stashHeldItem(Num index)
-Stashes the item in the android's main hand at the index.
+### storeItem(Num index)
+Stashes the android's held item into the slot of index.
 
 Errors if
 - The android's main hand is empty
-- The index is outside 0 and 9
-- There is already an item stashed at the current index
+- The index is outside 0 and 8
+- There is already an item stored at the current slot
 
 ***
 
-### equipFromStash(Num index)
-Removes the item from the android's stash and equips it in the android's main hand.
+### equipSlot(Num index)
+Removes the item from the android's inventory and equips it in the android's main hand.
 
 Errors if
 - The android's main hand is occupied
-- The index is outside 0 and 9
+- The index is outside 0 and 8
 
 ***
 
-### getItemInStash(Num index)
+### getHandInfo(Text handName)
+Gets the name and count of the itemStack in the hand.
+
+Valid hand names are:
+- "right" or "main"
+- "left" or "off"
+
+Errors if:
+- handName is invalid.
+
+***
+
+### getSlotInfo(Num index)
 Returns the name of the item in the stash at index and false if the item is not air
 
 Errors if
@@ -203,16 +216,6 @@ Returns a table of the closest mob found within a square radius of 10 with the f
 
 Returns an empty table if no mob is found.
 Also read getNearbyMobs() for more info on "type"
-
-***
-
-### getGroundItems([Text type], [Num max])
-Returns a list of all items within a square radius of 5 with the following values:
-- uuid: The item's universally unique identifier
-- name: The item's name
-- posX: The item's X coordinate in the world
-- posY: The item's Y coordinate in the world
-- posZ: The item's Z coordinate in the world
 
 ***
 
