@@ -228,5 +228,54 @@ An android can "see" a block if
 
 ***
 
+### getContainerInfo(Num x, Num y, Num z)
+Returns the contents, number of slots and whether the targeted container is locked.
+Returns nothing if the targeted block does not have an inventory.
+
+Errors if:
+- The target block is out of range
+***
+
+### storeHeldItemInContainer(Num x, Num y, Num z, Num slot)
+Attempts to store the item the android is holding into the targeted block.
+Does nothing if the targeted block does not have an inventory or the slot is blocked or invalid for the held item.
+
+Errors if:
+- The target block is out of range
+
+***
+
+### grabItemFromContainer(Num x, Num y, Num z, Num slot)
+Attempts to retrieve an item from the targeted block and place it into the android's hand.
+Does nothing if the targeted block does not have an inventory or the android is holding an item of a different type already.
+
+***
+
 ### sendChatMessage(Text message)
 Sends a chat message to all players within a 50 block radius prefixed with the android's name
+
+***
+
+### changeFace(Text faceName)
+Changes the android's face texture depending on the face name.
+Supplying an invalid face name will return the android's face texture
+to the default texture.
+
+Valid faces are:
+- "angry"
+- "annoyed"
+- "happy"
+- "sad"
+- "woozy"
+
+***
+
+### cancelTask()
+Will force the android to stop whatever they are doing and return to
+an idle state.
+
+## API Events
+Events fired by the mod that an android script can listen for.
+
+### onChatMessage {message, senderName, senderUUID}
+Fired when a chat message is sent by an entity within a radius of 50 blocks.
