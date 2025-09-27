@@ -166,7 +166,7 @@ Errors if
 
 ***
 
-### getFuelLevel()
+### fuelLevel()
 Returns the android's stored fuel as an integer
 
 ***
